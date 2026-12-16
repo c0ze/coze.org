@@ -6,7 +6,8 @@
     <title>coze.org social card (source of img/og.png)</title>
     <!--
         Not served: GitHub Pages skips dot-folders. This is the 1200x630 card and, with ?icon in the address, the 180px touch icon.
-        Render from the repo root while a static server runs there (python3 -m http.server 8378):
+        Render from the repo root while a static server runs there (python3 -m http.server 8378).
+        On macOS the binary is "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome".
           google-chrome-stable --headless=new --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=5000 \
             --window-size=1200,630 --screenshot=img/og.png http://localhost:8378/.dev/og-card.html
           google-chrome-stable --headless=new --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=5000 \
@@ -78,6 +79,16 @@
         .text p { margin: 0; }
         .text b { color: #FFD23F; font-weight: 400; }
         .phon { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+        .list { /* the Cozy Audio family as a directory listing: blocks, name, type */
+            display: grid;
+            grid-template-columns: auto auto 1fr;
+            gap: 6px 20px;
+            color: #FFF;
+            font-size: 20px;
+            line-height: 1.2;
+        }
+        .list b { color: #FFD23F; }
+        .list i { color: #3EE6C8; font-style: normal; }
         .ready { color: #C9C2FF; font-size: 20px; }
         .cursor {
             display: inline-block;
@@ -121,7 +132,13 @@
         <div class="bar bar--cyan"></div>
         <div class="body">
             <div class="text">
-                <p><b>coze <span class="phon">/kəʊz/</span> verb.</b> A four-letter .org, registered 2004. Meanwhile, it hosts.</p>
+                <p><b>coze <span class="phon">/kəʊz/</span> verb.</b> The home of Cozy Audio.</p>
+                <!-- The same block counts as the page: 56, 4 and 120 -->
+                <div class="list ps">
+                    <span>56</span><span>"<b>Cozy Studio</b>"</span><i>PRG</i>
+                    <span>4</span><span>"<b>Cozy Tracker</b>"</span><i>PRG</i>
+                    <span>120</span><span>"<b>Cozy DAW</b>"</span><i>PRG</i>
+                </div>
                 <p class="ready ps">Ready.<span class="cursor"></span></p>
             </div>
             <img class="art" src="/img/desk.webp" alt="">

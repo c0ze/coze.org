@@ -13,9 +13,9 @@
             } catch (e) { /* storage blocked: follow the system */ }
         })();
     </script>
-    <title>coze.org - Domain Available for Acquisition</title>
-    <meta name="description" content="coze.org - A premium domain available for acquisition. From 'coze': to converse in a friendly and intimate way. Reference: Count Zero (Gibson, 1986)." />
-    <meta name="keywords" content="coze.org, domain acquisition, premium domain, Count Zero, William Gibson, cyberpunk" />
+    <title>coze.org - Home of Cozy Audio: Studio, Tracker, DAW</title>
+    <meta name="description" content="Home of Cozy Audio: Cozy Studio writes your game music, Cozy Tracker keeps a soundtrack as code in Git, Cozy DAW is a Mac DAW your agent can drive." />
+    <meta name="keywords" content="coze.org, Cozy Audio, Cozy Studio, Cozy Tracker, Cozy DAW, game music, adaptive music, tracker music, Mac DAW, Count Zero, William Gibson" />
     <meta name="author" content="Arda Karaduman" />
 
     <link rel="canonical" href="https://coze.org/">
@@ -26,18 +26,18 @@
     <!-- The desk scene only shows from 48rem up (see .art), so only wide screens fetch it early and at high priority -->
     <link rel="preload" href="/img/desk.webp" as="image" type="image/webp" media="(min-width: 48rem)" fetchpriority="high">
 
-    <meta property="og:title" content="coze.org" />
-    <meta property="og:description" content="Premium domain available for acquisition. 'Coze': to converse in a friendly and intimate way." />
+    <meta property="og:title" content="coze.org: home of Cozy Audio" />
+    <meta property="og:description" content="Three ways to make music. Cozy Studio: game scores composed for you. Cozy Tracker: your soundtrack as code. Cozy DAW: a Mac DAW your agent can drive." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://coze.org/" />
     <meta property="og:image" content="https://coze.org/img/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="COZE.ORG in gold pixel letters between copper bars on a Commodore 64 screen, with a pixel-art desk: a C64, a disk drive and a glass of tea." />
+    <meta property="og:image:alt" content="COZE.ORG in gold pixel letters between copper bars on a Commodore 64 screen, above a disk listing of Cozy Studio, Cozy Tracker and Cozy DAW and a pixel-art desk: a C64, a disk drive and a glass of tea." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="coze.org" />
-    <meta name="twitter:description" content="Premium domain available for acquisition." />
+    <meta name="twitter:title" content="coze.org: home of Cozy Audio" />
+    <meta name="twitter:description" content="Cozy Studio, Cozy Tracker and Cozy DAW: three ways to make music. Pick by the job." />
     <meta name="twitter:image" content="https://coze.org/img/og.png" />
 
     <script type="application/ld+json">
@@ -46,17 +46,19 @@
       "@type": "WebSite",
       "name": "coze.org",
       "url": "https://coze.org/",
-      "description": "Premium four-letter dictionary-word .org domain, registered in 2004. From 'coze': to converse in a friendly and intimate way.",
+      "description": "Home of Cozy Audio: Cozy Studio, Cozy Tracker and Cozy DAW, three tools for making music. Also hosts two Turkish retro magazines and a few games. From 'coze': to converse in a friendly and intimate way. Registered in 2004.",
       "inLanguage": "en",
       "author": { "@type": "Person", "name": "Arda Karaduman", "url": "https://arda.tr/" },
       "hasPart": [
+        { "@type": "WebSite", "name": "Cozy Studio", "url": "https://studio.tracker.coze.org/", "description": "Adaptive and retro game scores composed for you, editable in the browser and cleared to ship. Pay per song." },
+        { "@type": "WebSite", "name": "Cozy Tracker", "url": "https://tracker.coze.org/", "description": "Compose .it, .mod, .sid and MIDI with your own coding agent and keep the soundtrack in Git, with adaptive runtimes for the web and Godot. Free and open source." },
+        { "@type": "WebSite", "name": "Cozy DAW", "url": "https://daw.coze.org/", "description": "A Mac DAW your agent (Claude or Codex) can drive, with your AU and VST3 instruments and a Logic Pro handoff. $34, one-time." },
         { "@type": "WebSite", "name": "dergi.coze.org", "url": "https://dergi.coze.org/", "inLanguage": "tr" },
         { "@type": "WebSite", "name": "RETRO", "url": "https://retro.coze.org/", "inLanguage": "tr" },
         { "@type": "WebSite", "name": "Zork", "url": "https://zork.coze.org/" },
         { "@type": "WebSite", "name": "A Dark Room", "url": "https://adarkroom.coze.org/" },
         { "@type": "WebSite", "name": "The Slimy Lichmummy", "url": "https://tsl.coze.org/" },
-        { "@type": "WebSite", "name": "Gage", "url": "https://gage.coze.org/" },
-        { "@type": "WebSite", "name": "cozy-tracker", "url": "https://tracker.coze.org/" }
+        { "@type": "WebSite", "name": "Gage", "url": "https://gage.coze.org/" }
       ]
     }
     </script>
@@ -259,7 +261,7 @@
             }
         }
 
-        /* Definition, the two ways to buy, the desk */
+        /* Definition, what the domain is for, the desk */
         .intro {
             display: grid;
             grid-template-areas: "def" "cta";
@@ -290,6 +292,8 @@
             gap: 1.25rem;
             padding-right: 4px; /* room for the hard shadow */
         }
+        .cta p { margin: 0; }
+        .cta b { color: var(--strong); }
 
         .btn {
             display: flex;
@@ -304,7 +308,6 @@
             text-decoration: none;
         }
         .btn--gold { background: var(--gold); color: #000; }
-        .btn--line { background: var(--card); border-color: var(--text); color: var(--text); }
         .btn:hover { translate: 2px 2px; box-shadow: 2px 2px 0 #000; }
         .btn:active { translate: 4px 4px; box-shadow: none; }
 
@@ -316,8 +319,9 @@
             border: 3px solid #000;
         }
 
-        /* The directory */
+        /* The two listings: the Cozy Audio family, then the rest of the disk */
         .dir { padding: 0.875rem var(--pad) 1.25rem; }
+        .dir[id] { scroll-margin-top: 0.5rem; }
         .basic, .free, .ready {
             margin: 0;
             font-size: 0.75rem;
@@ -351,6 +355,32 @@
             color: #000;
             font-size: 0.6875rem;
         }
+
+        /* Cozy Audio: the family name in reverse video, the question on gold */
+        .dir .fam-head {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.625rem 1rem;
+            padding: 0;
+            background: none;
+            color: inherit;
+            font-size: 0.75rem;
+        }
+        .fam {
+            padding: 0.375rem 0.5rem 0.25rem;
+            background: var(--rev-bg);
+            color: var(--rev-fg);
+        }
+        .ask-all {
+            padding: 0.5rem 0.75rem 0.375rem;
+            background: var(--gold);
+            color: #000;
+            font-size: 0.6875rem;
+        }
+        .lede { margin: 0 0 0.875rem; }
 
         .files {
             margin: 0;
@@ -414,6 +444,63 @@
 
         .progs .file + .file { border-top: 1px solid var(--rule); }
 
+        /* One Cozy Audio product: the listing line, the job it is for, what it does, then platform, price and address */
+        .cozy {
+            display: grid;
+            gap: 0.875rem;
+        }
+        .cozy .file {
+            grid-template-columns: auto 1fr auto;
+            grid-template-areas: "blk name type" "ask ask ask" "desc desc desc" "tags tags tags" "addr addr addr";
+            align-content: start;
+            gap: 0.125rem 0.75rem;
+            padding: 0.75rem 0.875rem 0.875rem;
+            border: 2px solid var(--rule);
+            background: var(--card);
+        }
+        .cozy .file:hover { background: var(--rev-bg); }
+        .cozy :is(.blk, .name) { font-size: 0.875rem; }
+        .cozy .name { margin: 0; }
+        .cozy .host { /* the product name is the link; .host::after stretches it over the card */
+            color: var(--link);
+            font-weight: 400;
+        }
+        .ask {
+            grid-area: ask;
+            margin: 0.5rem 0 0.125rem;
+            color: var(--strong);
+            font-size: 1.125rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .cozy .desc { margin: 0; }
+        .tags {
+            grid-area: tags;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.75rem 0 0;
+            padding: 0;
+            list-style: none;
+            font-size: 0.6875rem;
+        }
+        .tags li { /* platform: an outlined label that follows the text colour, cursor bar included */
+            padding: 0.3125rem 0.375rem 0.1875rem 0.5rem;
+            border: 2px solid;
+        }
+        .tags .price {
+            border-color: #000;
+            background: var(--gold);
+            color: #000;
+        }
+        .addr {
+            grid-area: addr;
+            margin: 0.5rem 0 0;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .file:hover .ask { color: inherit; }
+
         .cursor {
             display: inline-block;
             width: 0.875em;
@@ -462,7 +549,7 @@
         @media (prefers-reduced-motion: no-preference) {
             .scroll-track {
                 padding-inline: 0;
-                animation: scroll 60s linear infinite;
+                animation: scroll 140s linear infinite; /* one copy of the text per loop, about 20px a second */
             }
             .scroll-track::after { content: attr(data-loop) attr(data-loop) attr(data-loop); } /* four copies, moved by one */
             .cursor { animation: blink 1s steps(1) infinite; }
@@ -540,10 +627,12 @@
             .progs .host { justify-self: start; }
             .band { font-size: 5rem; }
             .intro {
-                grid-template-columns: minmax(0, 1.3fr) minmax(21rem, 1fr) minmax(0, 15.5rem); /* 21rem keeps "F3: Buy now via Afternic" on one line */
+                grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 1fr) minmax(0, 15.5rem);
                 grid-template-areas: "def cta art";
                 column-gap: 2.5rem;
             }
+            .cozy { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three across; each card pins its labels and address to the foot */
+            .cozy .file { grid-template-rows: auto auto 1fr auto auto; }
         }
 
         @media (forced-colors: active) {
@@ -551,7 +640,8 @@
                 background: none;
                 -webkit-text-fill-color: currentColor;
             }
-            .key, .disk, .dir h2 { border: 1px solid; }
+            .key, .disk, .dir h2, .fam, .ask-all { border: 1px solid; }
+            .dir .fam-head { border: 0; }
         }
     </style>
 </head>
@@ -562,9 +652,9 @@
         <a class="brand ps" href="/">coze.org</a>
         <nav aria-label="Function keys">
             <ul class="fkeys ps">
-                <li><a class="fkey" href="#directory"><span class="key" aria-hidden="true">F1</span> Directory</a></li>
-                <li><a class="fkey" href="https://www.afternic.com/domain/coze.org" rel="nofollow"><span class="key" aria-hidden="true">F3</span> Buy</a></li>
-                <li><a class="fkey" href="mailto:inquiry@coze.org?subject=coze.org%20acquisition"><span class="key" aria-hidden="true">F5</span> Offer</a></li>
+                <li><a class="fkey" href="#audio"><span class="key" aria-hidden="true">F1</span> Audio</a></li>
+                <li><a class="fkey" href="#directory"><span class="key" aria-hidden="true">F3</span> Directory</a></li>
+                <li><a class="fkey" href="mailto:support@coze.org"><span class="key" aria-hidden="true">F5</span> Contact</a></li>
                 <li><button class="fkey" id="theme" type="button" hidden><span class="key" aria-hidden="true">F7</span> <span aria-hidden="true"><span class="is-light">Light</span>/<span class="is-dark">Dark</span></span></button></li>
             </ul>
         </nav>
@@ -588,8 +678,8 @@
             </div>
 
             <div class="cta">
-                <a class="btn btn--gold ps" href="https://www.afternic.com/domain/coze.org" rel="nofollow">F3: Buy now via Afternic</a>
-                <a class="btn btn--line ps" href="mailto:inquiry@coze.org?subject=coze.org%20acquisition">F5: Make an offer</a>
+                <p>This is the home of <b>Cozy Audio</b>: three tools for making music, one for each way of working. The rest of the disk is below them.</p>
+                <a class="btn btn--gold ps" href="#audio">F1: Cozy Audio</a>
             </div>
 
             <img class="art" src="/img/desk.webp" width="800" height="537" decoding="async"
@@ -598,14 +688,64 @@
 
         <hr class="break">
 
+        <section class="dir" id="audio" aria-labelledby="family">
+            <p class="basic ps" aria-hidden="true">LOAD"COZY*",8<br>Searching for cozy*</p>
+            <div class="dir-head">
+                <h2 class="fam-head ps" id="family"><span class="fam">Cozy Audio</span><span class="vh">: </span><span class="ask-all">Which one is for you?</span></h2>
+            </div>
+            <p class="lede">Three programs, sorted by the job. Pick the question that sounds like yours.</p>
+
+            <!-- The family, by job to be done. Each card is one link (the product name) stretched over the card. -->
+            <ul class="files cozy">
+                <li class="file">
+                    <span class="blk ps" aria-hidden="true">56</span>
+                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://studio.tracker.coze.org/">Cozy Studio</a><span aria-hidden="true">"</span></h3>
+                    <span class="type ps" aria-hidden="true">PRG</span>
+                    <p class="ask">Need game music, zero setup?</p>
+                    <p class="desc">Adaptive and retro game scores composed for you, editable in the browser, cleared to ship.</p>
+                    <ul class="tags ps">
+                        <li>Browser</li>
+                        <li class="price">Pay per song</li>
+                    </ul>
+                    <p class="addr">studio.tracker.coze.org</p>
+                </li>
+                <li class="file">
+                    <span class="blk ps" aria-hidden="true">4</span>
+                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://tracker.coze.org/">Cozy Tracker</a><span aria-hidden="true">"</span></h3>
+                    <span class="type ps" aria-hidden="true">PRG</span>
+                    <p class="ask">Want your soundtrack as code in Git?</p>
+                    <p class="desc">Compose .it, .mod, .sid and MIDI with your own coding agent, then play it with the adaptive runtimes for the web and Godot.</p>
+                    <ul class="tags ps">
+                        <li>Web + Godot</li>
+                        <li class="price">Free, open source</li>
+                    </ul>
+                    <p class="addr">tracker.coze.org</p>
+                </li>
+                <li class="file">
+                    <span class="blk ps" aria-hidden="true">120</span>
+                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://daw.coze.org/">Cozy DAW</a><span aria-hidden="true">"</span></h3>
+                    <span class="type ps" aria-hidden="true">PRG</span>
+                    <p class="ask">Play or produce with your own plugins?</p>
+                    <p class="desc">A Mac DAW your agent (Claude or Codex) can drive, with your AU and VST3 instruments and a Logic Pro handoff.</p>
+                    <ul class="tags ps">
+                        <li>Mac</li>
+                        <li class="price">$34 one-time</li>
+                    </ul>
+                    <p class="addr">daw.coze.org</p>
+                </li>
+            </ul>
+        </section>
+
+        <hr class="break">
+
         <section class="dir" id="directory" aria-labelledby="hosts">
             <p class="basic ps" aria-hidden="true">LOAD"$",8<br>LIST</p>
             <div class="dir-head">
                 <p class="disk ps" aria-hidden="true"><span>0 "coze.org</span><span class="pad"></span><span>" 04 2A</span></p>
-                <h2 class="ps" id="hosts">Meanwhile, it hosts</h2>
+                <h2 class="ps" id="hosts">Also on this disk</h2>
             </div>
 
-            <!-- Every live subdomain once, by host name. A new one also gets a hasPart entry above. -->
+            <!-- Every other live subdomain once, by host name. A new one also gets a hasPart entry above. -->
             <ul class="files mags">
                 <li class="file">
                     <span class="blk ps" aria-hidden="true">85</span>
@@ -651,30 +791,24 @@
                     <a class="host" href="https://gage.coze.org/">gage.coze.org</a>
                     <span class="desc">Gage, board games played one reply at a time.</span>
                 </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">4</span>
-                    <span class="name ps" aria-hidden="true">"tracker"</span>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <a class="host" href="https://tracker.coze.org/">tracker.coze.org</a>
-                    <span class="desc">cozy-tracker, adaptive game music in kilobytes.</span>
-                </li>
             </ul>
 
-            <!-- 664 blocks on a 1541 disk, less the seven entries -->
-            <p class="free ps" aria-hidden="true">425 blocks free.</p>
+            <!-- A 1541 disk holds 664 blocks. Cozy Audio above: 56 + 4 + 120 = 180. This list: 85 + 64 + 38 + 12 + 27 + 9 = 235.
+                 Nine entries, 415 blocks; 664 - 415 = 249 free. -->
+            <p class="free ps" aria-hidden="true">249 blocks free.</p>
             <p class="ready ps" aria-hidden="true">Ready.<span class="cursor"></span></p>
         </section>
     </main>
 
     <div class="scroll ps">
         <div class="scroll-view" aria-hidden="true">
-            <p class="scroll-track" data-loop="...coze.org... a four-letter dictionary word, registered 2004... for sale... meanwhile, it hosts...   ">...coze.org... a four-letter dictionary word, registered 2004... for sale... meanwhile, it hosts...   </p>
+            <p class="scroll-track" data-loop="...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   ">...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   </p>
         </div>
         <label class="runstop"><input class="vh" id="runstop" type="checkbox"><span aria-hidden="true">Run/Stop</span><span class="vh">Pause the animation</span></label>
     </div>
 
     <footer>
-        <p class="foot">Kept by <a href="https://arda.tr/" rel="author">Arda Karaduman</a> until it sells. (c) 2026.</p>
+        <p class="foot">Made and kept by <a href="https://arda.tr/" rel="author">Arda Karaduman</a>. (c) 2026.</p>
     </footer>
 </div>
 
