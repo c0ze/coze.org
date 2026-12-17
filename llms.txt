@@ -1,0 +1,19 @@
+# Cozy Audio
+
+> Cozy Audio (coze.org) is the home of three music-making tools for game developers and musicians: Cozy Studio, Cozy Tracker and Cozy DAW. Three tools for three ways of working. Cozy Audio is made by Gand, an independent software studio in Tokyo.
+
+## Tools
+
+- [Cozy Studio](https://studio.coze.org/): A hosted AI tracker studio in the browser. Composes adaptive and retro game scores you can edit note by note and ship; pay per song in credits, no setup
+- [Cozy Tracker](https://tracker.coze.org/): An open-source tracker and engine for soundtrack-as-code. A song is a JSON file in your repo, compiled to Impulse Tracker (.it), with optional .mod, .sid and MIDI output, a linter, offline rendering, and MIT-0 adaptive runtimes for the web and Godot
+- [Cozy DAW](https://daw.coze.org/): A native macOS DAW for Apple silicon that AI agents (Claude Desktop, Claude Code, Codex) can arrange, route and mix through MCP, using your own AU and VST3 plugins, with a Logic Pro handoff. One-time license, no subscription
+
+## Studio
+
+- [Gand](https://gand.tr/): The independent software studio in Tokyo behind Cozy Audio
+
+## Optional
+
+- [dergi.coze.org](https://dergi.coze.org/): Turkish retro computing magazine archive
+- [RETRO](https://retro.coze.org/): Turkish retro magazine
+- [Zork](https://zork.coze.org/), [A Dark Room](https://adarkroom.coze.org/), [The Slimy Lichmummy](https://tsl.coze.org/), [Gage](https://gage.coze.org/): Games hosted on coze.org
