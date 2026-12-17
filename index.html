@@ -23,8 +23,6 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fonts/press-start-2p-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- The desk scene only shows from 48rem up (see .art), so only wide screens fetch it early and at high priority -->
-    <link rel="preload" href="/img/desk.webp" as="image" type="image/webp" media="(min-width: 48rem)" fetchpriority="high">
 
     <meta property="og:title" content="coze.org: home of Cozy Audio" />
     <meta property="og:description" content="Three ways to make music. Cozy Studio: game scores composed for you. Cozy Tracker: your soundtrack as code. Cozy DAW: a Mac DAW your agent can drive." />
@@ -33,7 +31,7 @@
     <meta property="og:image" content="https://coze.org/img/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="COZE.ORG in gold pixel letters between copper bars on a Commodore 64 screen, above a disk listing of Cozy Studio, Cozy Tracker and Cozy DAW and a pixel-art desk: a C64, a disk drive and a glass of tea." />
+    <meta property="og:image:alt" content="coze.org on a Commodore 64 screen with a 1541 Cozy Audio floppy disk and disk listing of Cozy Studio, Cozy Tracker and Cozy DAW." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="coze.org: home of Cozy Audio" />
@@ -63,12 +61,12 @@
     }
     </script>
     <style>
-        /* READY.: a C64 screen. Press Start 2P (.ps) is for display and short labels only; sentences are IBM Plex Mono. */
+        /* READY.: a C64 screen framed by the shared Cozy Audio family bar and footer. */
         @font-face {
             font-family: "Press Start 2P";
             src: url("/fonts/press-start-2p-latin-400.woff2") format("woff2");
             font-weight: 400;
-            font-display: block; /* a pixel wordmark in Courier is worse than a short wait; the file is preloaded */
+            font-display: block;
         }
         @font-face {
             font-family: "IBM Plex Mono";
@@ -85,65 +83,79 @@
 
         :root {
             color-scheme: light dark;
-            /* The F7 key pins a scheme by rewriting the color-scheme meta; these map it back into CSS */
             &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
             &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
-            /* light-dark(daylight, the purple screen) */
+            /* light-dark(daylight, C64 indigo screen) */
             --border: light-dark(#C9C2FF, #7869C4);
+            --border-brand: light-dark(#24195E, #FFFFFF);
+            --border-ink: light-dark(#1C144A, #000000);
+            --key-bg: light-dark(#40318D, #352778);
+            --key-fg: #FFFFFF;
+
             --screen: light-dark(#F2EFFF, #40318D);
-            --text: light-dark(#40318D, #C9C2FF);
-            --strong: light-dark(#000, #FFF);
-            --link: light-dark(#40318D, #FFD23F);     /* gold is never text on paper */
-            --term: light-dark(#000, #FFD23F);
-            --tag: light-dark(#40318D, #3EE6C8);      /* nor is cyan */
-            --card: light-dark(#FFF, transparent);
-            --rev-bg: light-dark(#40318D, #C9C2FF);   /* reverse video */
-            --rev-fg: light-dark(#F2EFFF, #40318D);
-            --focus: light-dark(#000, #FFF);
-            --rule: #7869C4;
+            --text: light-dark(#34277A, #C9C2FF);
+            --muted: light-dark(#4C3E94, #B8AFF7);
+            --strong: light-dark(#1E154E, #FFFFFF);
+            --strong-soft: light-dark(#291E66, #EAE6FF);
+            --link: light-dark(#34277A, #FFD23F);
+            --term: light-dark(#24195E, #FFD23F);
+            --tag: light-dark(#34277A, #3EE6C8);
+            --line: light-dark(rgba(64, 49, 141, 0.2), rgba(201, 194, 255, 0.2));
+
+            --card-bg: light-dark(#FFFFFF, #332578);
+            --card-border: light-dark(#8E81D6, #695BB8);
+            --card-shadow: light-dark(rgba(64, 49, 141, 0.2), rgba(14, 10, 44, 0.55));
+            --pill-bg: light-dark(#E3DDFF, #DCD6FF);
+            --pill-fg: #22185C;
+
+            --rev-bg: light-dark(#40318D, #DCD6FF);
+            --rev-fg: light-dark(#F2EFFF, #2B1F6B);
+            --btn-outline-border: light-dark(#40318D, #9E92E5);
+            --focus: light-dark(#000000, #FFFFFF);
+
             --gold: #FFD23F;
             --cyan: #3EE6C8;
-            --pad: clamp(0.875rem, 3vw, 2rem);
+            --pad: clamp(1rem, 3.5vw, 2.75rem);
             --display: "Press Start 2P", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
             --body: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+            --ui-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        /* Browsers without light-dark() get the purple screen */
         @supports not (color: light-dark(#000, #fff)) {
             :root {
-                --border: #7869C4; --screen: #40318D; --text: #C9C2FF; --strong: #FFF; --link: #FFD23F; --term: #FFD23F;
-                --tag: #3EE6C8; --card: transparent; --rev-bg: #C9C2FF; --rev-fg: #40318D; --focus: #FFF;
+                --border: #7869C4; --border-brand: #FFFFFF; --border-ink: #000000;
+                --key-bg: #352778; --key-fg: #FFFFFF;
+                --screen: #40318D; --text: #C9C2FF; --muted: #B8AFF7;
+                --strong: #FFFFFF; --strong-soft: #EAE6FF;
+                --link: #FFD23F; --term: #FFD23F; --tag: #3EE6C8;
+                --line: rgba(201, 194, 255, 0.2);
+                --card-bg: #332578; --card-border: #695BB8; --card-shadow: rgba(14, 10, 44, 0.55);
+                --pill-bg: #DCD6FF; --pill-fg: #22185C;
+                --rev-bg: #DCD6FF; --rev-fg: #2B1F6B;
+                --btn-outline-border: #9E92E5; --focus: #FFFFFF;
             }
         }
 
         *, *::before, *::after { box-sizing: border-box; }
 
+        html {
+            background: #090b0f;
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             min-height: 100svh;
-            padding: clamp(0.75rem, 2vw, 1.5rem); /* the screen border */
-            background: var(--border);
+            display: flex;
+            flex-direction: column;
+            background: #090b0f;
             color: var(--text);
             font: 400 1rem/1.6 var(--body);
-            font-size-adjust: from-font; /* fallbacks take Plex's x-height, so the swap moves less */
-        }
-
-        .screen {
-            max-width: 87rem;
-            margin: 0 auto;
-            background: var(--screen);
-        }
-
-        .ps {
-            font-family: var(--display);
             font-size-adjust: from-font;
-            font-weight: 400;
-            line-height: 1.6;
-            text-transform: uppercase;
         }
 
-        .vh { /* for screen readers only */
+        .vh {
             position: absolute;
             width: 1px;
             height: 1px;
@@ -154,699 +166,1338 @@
 
         :focus-visible {
             outline: 3px solid var(--focus);
-            outline-offset: 3px;
+            outline-offset: 2px;
         }
 
-        /* Function keys */
-        .top {
+        /* 1. Shared 48px Cozy Audio Top Switcher Bar */
+        .family-bar {
+            background: #090b0f;
+            border-bottom: 1px solid #232833;
+            color: #eef2f8;
+            position: relative;
+            z-index: 20;
+        }
+        .family-bar :focus-visible {
+            outline: 2px solid #f2c14e;
+            outline-offset: -2px;
+        }
+        .family-inner {
+            max-width: 1248px;
+            min-height: 48px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .family-left {
+            display: flex;
+            align-items: stretch;
+            gap: 18px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        .family-label {
+            display: flex;
+            align-items: center;
+            font-family: var(--body);
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #7e8899;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .family-tabs {
+            display: flex;
+            align-items: stretch;
+            gap: 2px;
+            min-width: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .family-tabs::-webkit-scrollbar { display: none; }
+
+        .family-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            min-height: 48px;
+            color: #d5dce8;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            border-bottom: 2px solid transparent;
+            transition: background-color 120ms ease, color 120ms ease;
+        }
+        .family-tab:hover {
+            background: #10141c;
+            color: #ffffff;
+        }
+        .family-tab[aria-current="page"] {
+            background: #12161f;
+            border-bottom-color: #f2c14e;
+            color: #ffffff;
+        }
+        .family-tab-icon {
+            display: block;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .family-tab-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        .family-tab-name {
+            font-family: var(--ui-sans);
+            font-size: 12px;
+            font-weight: 600;
+            color: #e4e9f2;
+        }
+        .family-tab[aria-current="page"] .family-tab-name {
+            color: #ffffff;
+        }
+        .family-tab-sub {
+            font-family: var(--body);
+            font-size: 10px;
+            color: #7e8899;
+            margin-top: 1px;
+        }
+        .family-tab[aria-current="page"] .family-tab-sub {
+            color: #f2c14e;
+        }
+        .family-tagline {
+            display: flex;
+            align-items: center;
+            font-family: var(--body);
+            font-size: 11px;
+            color: #6d7788;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* 2. C64 Border Stage & Top Function Key Bar */
+        .c64-stage {
+            flex: 1 0 auto;
+            background: var(--border);
+            padding: 0 clamp(0.75rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+        }
+
+        .c64-topbar {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem 1.5rem;
-            padding: 0.5rem var(--pad);
+            padding: 0.55rem 0;
         }
 
         .brand {
-            color: var(--link);
-            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            color: var(--border-brand);
+            font-family: var(--display);
+            font-size: 0.75rem;
+            line-height: 1;
             text-decoration: none;
+        }
+        .brand-mark {
+            display: block;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
 
         .fkeys {
             display: flex;
             flex-wrap: wrap;
-            gap: 0 1.75rem;
+            align-items: center;
+            gap: 0.25rem 1.5rem;
             margin: 0;
             padding: 0;
             list-style: none;
-            font-size: 0.6875rem;
         }
-
         .fkeys li:has(> [hidden]) { display: none; }
 
         .fkey {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            min-height: 2.75rem;
+            min-height: 2.25rem;
             padding: 0;
             border: 0;
             background: none;
-            color: var(--text);
-            font: inherit;
-            text-transform: inherit;
+            color: var(--border-ink);
+            font-family: var(--body);
+            font-size: 0.75rem;
+            font-weight: 700;
             text-decoration: none;
             cursor: pointer;
         }
-
         .key {
-            padding: 0.375rem 0.3125rem 0.25rem 0.375rem;
-            background: var(--rev-bg);
-            color: var(--rev-fg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.45rem;
+            background: var(--key-bg);
+            color: var(--key-fg);
+            font-family: var(--body);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.04em;
         }
-
         .fkey:hover .key {
             background: var(--gold);
-            color: #000;
+            color: #000000;
         }
 
-        /* F7 underlines the scheme on screen; light-dark() keeps that in CSS */
         .is-light, .is-dark {
             text-decoration: underline 2px;
-            text-underline-offset: 0.35em;
+            text-underline-offset: 0.28em;
         }
         .is-light { text-decoration-color: light-dark(currentColor, transparent); }
         .is-dark { text-decoration-color: light-dark(transparent, currentColor); }
 
+        /* 3. C64 Screen Container */
+        .screen {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--screen);
+            color: var(--text);
+        }
+
         .boot {
             margin: 0;
-            padding: 0.25rem var(--pad) 0.875rem;
-            font-size: 0.625rem;
+            padding: 1.75rem var(--pad) 0.5rem;
+            font-family: var(--body);
+            font-size: 0.75rem;
+            line-height: 1.7;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
             text-align: center;
-            text-wrap: balance;
+            color: var(--text);
         }
-        .boot span { display: inline-block; } /* wrap between the sentences, not inside one */
+        .boot span { display: inline-block; }
 
-        /* Copper bars: hard 2px raster lines, no blending */
-        .bar { height: 14px; }
-        .bar--red { background: linear-gradient(#8C1D0A 0 2px, #FF4D2E 2px 4px, #FF8A2E 4px 6px, #FFE98F 6px 8px, #FF8A2E 8px 10px, #FF4D2E 10px 12px, #8C1D0A 12px); }
-        .bar--cyan { background: linear-gradient(#0B5F55 0 2px, #1FB89E 2px 4px, #3EE6C8 4px 6px, #DFFFF8 6px 8px, #3EE6C8 8px 10px, #1FB89E 10px 12px, #0B5F55 12px); }
-
-        .break { /* the section break: three thin bars */
-            height: 16px;
-            margin: 0;
-            border: 0;
-            background: linear-gradient(#FF4D2E 0 2px, #FF9A2E 2px 4px, transparent 4px 6px, #C9C2FF 6px 10px, transparent 10px 12px, #3EE6C8 12px);
-        }
-
-        .band {
-            margin: 0;
-            padding: 1.25rem 0.5rem 0.75rem;
-            background: #000;
-            font-size: 2rem; /* whole multiples of 8px keep the pixels square */
-            line-height: 1;
-            text-align: center;
-        }
-
-        .wordmark { color: var(--gold); }
-
-        @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-            .wordmark { /* one colour per pixel row of the font's 8-row cell */
-                display: inline-block;
-                background: linear-gradient(#FFF6CF 0 12.5%, #FFEC9C 12.5% 25%, #FFE066 25% 37.5%, #FFD23F 37.5% 50%, #FFC233 50% 62.5%, #FFAE2B 62.5% 75%, #FF9A2E 75%);
-                -webkit-background-clip: text;
-                background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
-        }
-
-        /* Definition, what the domain is for, the desk */
-        .intro {
+        /* Hero: Two-column READY. + 1541 Floppy */
+        .hero {
             display: grid;
-            grid-template-areas: "def" "cta";
-            gap: 1.5rem;
-            padding: 1.5rem var(--pad) 1.75rem;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 2rem 3rem;
+            align-items: center;
+            padding: 1.75rem var(--pad) 2.75rem;
         }
 
-        .def { grid-area: def; }
-        .def p, .def ol { margin: 0; }
-        .term dfn {
-            margin-right: 0.75rem;
-            color: var(--term);
-            font-size: 1rem;
-            font-style: normal;
+        .hero-ready {
+            margin: 0 0 1.25rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text);
         }
-        .phon { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; } /* Plex Mono has no ʊ; one font for the whole transcription */
-        .senses {
-            padding: 0.5rem 0 0;
+
+        .wordmark {
+            margin: 0 0 1.75rem;
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: 4rem; /* 64px = 8 * 8px */
+            line-height: 1.15;
             color: var(--strong);
-            list-style: decimal inside;
         }
-        .see a { color: inherit; }
 
-        .cta {
-            grid-area: cta;
-            display: grid;
-            align-content: start;
-            gap: 1.25rem;
-            padding-right: 4px; /* room for the hard shadow */
+        .def { margin: 0; }
+        .def p, .def ol { margin: 0; }
+        .term {
+            margin-bottom: 0.5rem;
+            color: var(--term);
+            font-size: 0.9375rem;
+            font-weight: 700;
         }
-        .cta p { margin: 0; }
-        .cta b { color: var(--strong); }
+        .term dfn { font-style: normal; }
+        .phon { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+        .senses {
+            padding: 0 0 0 1.4rem;
+            margin: 0.5rem 0 0.625rem;
+            color: var(--text);
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+        .see {
+            font-size: 0.8125rem;
+            color: var(--muted);
+        }
+        .see a {
+            color: inherit;
+            text-underline-offset: 0.22em;
+        }
+        .see a:hover { color: var(--strong); }
+
+        .hero-rule {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 1.5rem 0;
+        }
+
+        .hero-intro {
+            margin: 0 0 1.75rem;
+            color: var(--strong-soft);
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            max-width: 48ch;
+        }
+        .hero-intro strong { color: var(--strong); }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.875rem;
+        }
 
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.75rem 1.75rem;
+            font-family: var(--body);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
+        }
+        .btn--gold {
+            background: var(--gold);
+            color: #0e0a24;
+            border: 2px solid #0e0a24;
+            box-shadow: 4px 4px 0 #140e36;
+        }
+        .btn--gold:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #140e36;
+        }
+        .btn--gold:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+        .btn--outline {
+            background: transparent;
+            color: var(--strong);
+            border: 1px solid var(--btn-outline-border);
+        }
+        .btn--outline:hover {
+            background: var(--rev-bg);
+            color: var(--rev-fg);
+            border-color: var(--rev-bg);
+        }
+
+        /* 1541 5.25" Floppy Disk Hero Graphic */
+        .hero-art {
+            display: flex;
+            justify-content: center;
+        }
+        .floppy {
+            position: relative;
+            width: 100%;
+            max-width: 396px;
+            aspect-ratio: 396 / 422;
+            background: #0d0b14;
+            border: 2px solid #1e1932;
+            box-shadow: 8px 8px 0 rgba(12, 8, 38, 0.45);
+            padding: 20px 22px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: visible;
+        }
+        /* Write-protect notch on the right edge */
+        .floppy::after {
+            content: "";
+            position: absolute;
+            right: -2px;
+            top: 38%;
+            width: 12px;
+            height: 36px;
+            background: var(--screen);
+            border-left: 2px solid #1e1932;
+            border-top: 2px solid #1e1932;
+            border-bottom: 2px solid #1e1932;
+        }
+        .floppy-label {
+            background: #ffffff;
+            color: #24195e;
+            overflow: hidden;
+        }
+        .floppy-rainbow {
+            height: 15px;
+            background: linear-gradient(
+                to bottom,
+                #ff4d2e 0 3px,
+                #ff9a2e 3px 6px,
+                #ffd23f 6px 9px,
+                #3dd66e 9px 12px,
+                #35c2f2 12px 15px
+            );
+        }
+        .floppy-label-body {
+            padding: 15px 16px 17px;
+        }
+        .floppy-title {
+            margin: 0 0 6px;
+            font-family: var(--display);
+            font-size: 16px;
+            line-height: 1.25;
+            color: #3d2e8c;
+            letter-spacing: 0.04em;
+        }
+        .floppy-meta {
+            margin: 0 0 15px;
+            font-family: var(--body);
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #5b5285;
+        }
+        .floppy-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .floppy-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .floppy-icons img {
+            display: block;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+        .floppy-cmd {
+            font-family: var(--body);
+            font-size: 10px;
+            font-weight: 700;
+            color: #3a3266;
+            white-space: nowrap;
+        }
+        .floppy-mech {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+        }
+        .floppy-hub-wrap {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 3.5rem;
-            padding: 0.875rem 1rem 0.625rem;
-            border: 3px solid #000;
-            box-shadow: 4px 4px 0 #000;
-            font-size: 0.75rem;
-            text-align: center;
-            text-decoration: none;
         }
-        .btn--gold { background: var(--gold); color: #000; }
-        .btn:hover { translate: 2px 2px; box-shadow: 2px 2px 0 #000; }
-        .btn:active { translate: 4px 4px; box-shadow: none; }
+        .floppy-hub {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: #1b1630;
+            border: 2px solid #2b244a;
+            display: grid;
+            place-items: center;
+        }
+        .floppy-spindle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--screen);
+            border: 2px solid #2b244a;
+        }
+        .floppy-index-hole {
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+        .floppy-slot {
+            width: 30px;
+            height: 48px;
+            margin: 14px auto -20px;
+            border-radius: 15px 15px 0 0;
+            background: #1b1630;
+            border: 2px solid #2b244a;
+            border-bottom: 0;
+        }
 
-        .art {
-            grid-area: art;
-            display: none;
-            width: 100%;
-            height: auto;
-            border: 3px solid #000;
+        /* Sections: LOAD"COZY*",8 and LOAD"$",8 */
+        .dir {
+            padding: 0 var(--pad) 2.75rem;
         }
+        .dir[id] { scroll-margin-top: 1rem; }
 
-        /* The two listings: the Cozy Audio family, then the rest of the disk */
-        .dir { padding: 0.875rem var(--pad) 1.25rem; }
-        .dir[id] { scroll-margin-top: 0.5rem; }
-        .basic, .free, .ready {
-            margin: 0;
-            font-size: 0.75rem;
+        .sec-rule {
+            position: relative;
+            border-top: 1px solid var(--line);
+            padding-top: 1.125rem;
         }
-        .free { margin-top: 0.375rem; }
-
-        .dir-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.625rem 1rem;
-            margin: 0.375rem 0 0.75rem;
-        }
-        .disk {
-            flex: 0 1 29rem;
-            display: flex;
-            margin: 0;
-            padding: 0.375rem 0.5rem 0.25rem;
-            overflow: hidden;
-            background: var(--rev-bg);
-            color: var(--rev-fg);
-            font-size: 0.75rem;
-            white-space: pre;
-        }
-        .disk .pad { flex: 0 1 8em; } /* a 1541 pads the disk name to 16 characters; a narrow screen can't afford all of them */
-        .dir h2 {
-            margin: 0;
-            padding: 0.5rem 0.75rem 0.375rem;
+        .sec-rule::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 32px;
+            height: 2px;
             background: var(--gold);
-            color: #000;
-            font-size: 0.6875rem;
         }
 
-        /* Cozy Audio: the family name in reverse video, the question on gold */
-        .dir .fam-head {
-            flex: 1;
+        .sec-meta {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 0.625rem 1rem;
-            padding: 0;
-            background: none;
-            color: inherit;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .basic {
+            margin: 0;
             font-size: 0.75rem;
+            line-height: 1.7;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
-        .fam {
-            padding: 0.375rem 0.5rem 0.25rem;
-            background: var(--rev-bg);
-            color: var(--rev-fg);
+        .sec-idx {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            white-space: nowrap;
         }
-        .ask-all {
-            padding: 0.5rem 0.75rem 0.375rem;
-            background: var(--gold);
-            color: #000;
-            font-size: 0.6875rem;
-        }
-        .lede { margin: 0 0 0.875rem; }
 
-        .files {
+        .sec-title {
+            margin: 0 0 0.75rem;
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: clamp(1rem, 2.2vw, 1.5rem);
+            line-height: 1.5;
+            color: var(--strong);
+        }
+
+        .lede {
+            margin: 0 0 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--text);
+        }
+
+        /* Cozy Audio 3-Card Grid */
+        .cozy {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
             margin: 0;
             padding: 0;
             list-style: none;
         }
-        .mags {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-            gap: 0.875rem;
-            margin-bottom: 0.5rem;
+        .cozy-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 1.25rem 1.375rem 1.375rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-top: 0;
+            box-shadow: 5px 5px 0 var(--card-shadow);
+            transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+        }
+        .cozy-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -1px;
+            right: -1px;
+            height: 4px;
+            background: var(--card-accent, var(--gold));
+        }
+        .cozy-card--studio { --card-accent: #f5a623; }
+        .cozy-card--tracker { --card-accent: linear-gradient(90deg, #38c6f4 0%, #b56bff 60%, #ff6ea8 100%); }
+        .cozy-card--daw { --card-accent: #56c2f6; }
+
+        .cozy-card:hover {
+            transform: translate(-1px, -1px);
+            border-color: var(--link);
+            box-shadow: 6px 6px 0 var(--card-shadow);
+        }
+        .cozy-card:has(.host:focus-visible) {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
         }
 
-        /* One entry: blocks, name and type on the first line, then the address, then the description */
-        .file {
-            position: relative;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            grid-template-areas: "blk name type" "host host host" "desc desc desc";
+        .card-listing {
+            display: flex;
             align-items: baseline;
-            gap: 0.125rem 0.75rem;
-            padding: 0.625rem 0;
+            gap: 0.75rem;
+            margin-bottom: 1.125rem;
+            font-size: 0.75rem;
         }
-        .blk { grid-area: blk; }
-        .name { grid-area: name; }
-        .type { grid-area: type; color: var(--tag); }
-        .host { grid-area: host; justify-self: start; }
-        .desc { grid-area: desc; }
-        .blk, .name { color: var(--strong); }
-        .blk, .name, .type { font-size: 0.75rem; }
+        .card-listing .blk { color: var(--muted); }
+        .card-name {
+            margin: 0;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--strong);
+        }
+        .card-listing .type {
+            margin-left: auto;
+            color: var(--tag);
+            font-weight: 700;
+        }
 
         .host {
-            color: var(--link);
-            font-weight: 700;
+            color: inherit;
             text-decoration: none;
         }
-        .host::after { /* the whole entry is the link's target */
+        .host::after {
             content: "";
             position: absolute;
             inset: 0;
         }
         .host:focus-visible { outline: none; }
-        .file:has(.host:focus-visible) {
-            outline: 3px solid var(--focus);
-            outline-offset: 2px;
-        }
 
-        .file:hover { /* the cursor bar */
-            background: var(--rev-bg);
-            color: var(--rev-fg);
-        }
-        .file:hover :is(.blk, .name, .type, .host) { color: inherit; }
-
-        .mags .file {
-            padding: 0.75rem 0.875rem 0.875rem;
-            border: 2px solid var(--rule);
-            background: var(--card);
-        }
-        .mags .file:hover { background: var(--rev-bg); }
-        .mags :is(.blk, .name) { font-size: 0.875rem; }
-
-        .progs .file + .file { border-top: 1px solid var(--rule); }
-
-        /* One Cozy Audio product: the listing line, the job it is for, what it does, then platform, price and address */
-        .cozy {
-            display: grid;
-            gap: 0.875rem;
-        }
-        .cozy .file {
-            grid-template-columns: auto 1fr auto;
-            grid-template-areas: "blk name type" "ask ask ask" "desc desc desc" "tags tags tags" "addr addr addr";
-            align-content: start;
-            gap: 0.125rem 0.75rem;
-            padding: 0.75rem 0.875rem 0.875rem;
-            border: 2px solid var(--rule);
-            background: var(--card);
-        }
-        .cozy .file:hover { background: var(--rev-bg); }
-        .cozy :is(.blk, .name) { font-size: 0.875rem; }
-        .cozy .name { margin: 0; }
-        .cozy .host { /* the product name is the link; .host::after stretches it over the card */
-            color: var(--link);
-            font-weight: 400;
+        .card-icon {
+            display: block;
+            width: 56px;
+            height: 56px;
+            margin-bottom: 1.125rem;
         }
         .ask {
-            grid-area: ask;
-            margin: 0.5rem 0 0.125rem;
+            margin: 0 0 0.75rem;
             color: var(--strong);
-            font-size: 1.125rem;
+            font-size: 1.0625rem;
             font-weight: 700;
             line-height: 1.35;
         }
-        .cozy .desc { margin: 0; }
+        .cozy-card .desc {
+            margin: 0 0 1.375rem;
+            font-size: 0.84375rem;
+            line-height: 1.65;
+            color: var(--text);
+            flex: 1 0 auto;
+        }
         .tags {
-            grid-area: tags;
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin: 0.75rem 0 0;
+            margin: 0 0 1rem;
             padding: 0;
             list-style: none;
-            font-size: 0.6875rem;
         }
-        .tags li { /* platform: an outlined label that follows the text colour, cursor bar included */
-            padding: 0.3125rem 0.375rem 0.1875rem 0.5rem;
-            border: 2px solid;
-        }
-        .tags .price {
-            border-color: #000;
-            background: var(--gold);
-            color: #000;
+        .tags li {
+            padding: 0.25rem 0.5rem;
+            background: var(--pill-bg);
+            color: var(--pill-fg);
+            font-size: 0.65625rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            line-height: 1.2;
         }
         .addr {
-            grid-area: addr;
-            margin: 0.5rem 0 0;
+            margin: 0;
+            font-size: 0.8125rem;
             font-weight: 700;
+            color: var(--link);
             overflow-wrap: anywhere;
         }
-        .file:hover .ask { color: inherit; }
+        .cozy-card:hover .addr { text-decoration: underline; text-underline-offset: 0.22em; }
 
-        .cursor {
-            display: inline-block;
-            width: 0.875em;
-            height: 0.875em;
-            margin-left: 0.25em;
-            background: currentColor;
-            vertical-align: -0.0625em;
-        }
-
-        /* Scrolltext */
-        .scroll {
+        /* 1541 Directory Listing */
+        .disk {
             display: flex;
             align-items: center;
-            background: #000;
-            color: var(--cyan);
+            gap: 1.5rem;
+            margin: 1.25rem 0 0;
+            padding: 0.55rem 0.875rem;
+            background: var(--rev-bg);
+            color: var(--rev-fg);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            white-space: pre;
+            overflow: hidden;
+        }
+        .disk .pad { flex: 0 1 6rem; }
+
+        .disk-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .disk-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 3rem 9.25rem 3.5rem 13rem minmax(0, 1fr);
+            grid-template-areas: "blk name type host desc";
+            align-items: baseline;
+            gap: 0.5rem 1rem;
+            padding: 0.875rem 0.875rem;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.8125rem;
+            line-height: 1.55;
+        }
+        .disk-row .blk { grid-area: blk; color: var(--muted); }
+        .disk-row .name { grid-area: name; color: var(--strong); font-weight: 700; }
+        .disk-row .type { grid-area: type; color: var(--tag); font-weight: 700; }
+        .disk-row .host {
+            grid-area: host;
+            justify-self: start;
+            color: var(--link);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .disk-row .desc { grid-area: desc; color: var(--text); }
+
+        .disk-row:hover {
+            background: var(--rev-bg);
+            color: var(--rev-fg);
+        }
+        .disk-row:hover :is(.blk, .name, .type, .host, .desc) { color: inherit; }
+        .disk-row:has(.host:focus-visible) {
+            outline: 3px solid var(--focus);
+            outline-offset: -3px;
+        }
+
+        .free {
+            margin: 1.375rem 0 0.25rem;
+            font-size: 0.8125rem;
+            letter-spacing: 0.06em;
+            color: var(--text);
+        }
+        .ready-line {
+            margin: 0;
+            font-size: 0.8125rem;
+            letter-spacing: 0.06em;
+            color: var(--text);
+        }
+        .cursor {
+            display: inline-block;
+            width: 0.7rem;
+            height: 0.95rem;
+            margin-top: 0.35rem;
+            background: var(--strong);
+            vertical-align: top;
+        }
+
+        /* Raster Bar + Scrolltext + RUN/STOP */
+        .raster-bar {
+            height: 16px;
+            background: linear-gradient(
+                to bottom,
+                #6b4100 0 2px,
+                #c97a00 2px 4px,
+                #f5a623 4px 6px,
+                #ffd23f 6px 8px,
+                #fff3b0 8px 10px,
+                #ffd23f 10px 12px,
+                #f5a623 12px 14px,
+                #8f5400 14px 16px
+            );
+        }
+
+        .scroll {
+            background: #000000;
+            color: #ffd23f;
+            font-family: var(--body);
             font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
         }
         .scroll-view {
-            flex: 1;
             overflow: hidden;
         }
         .scroll-track {
             width: max-content;
             margin: 0;
-            padding: 0.75rem var(--pad) 0.5rem;
+            padding: 0.875rem var(--pad);
             white-space: pre;
         }
-        .runstop {
+
+        .scroll-controls {
             display: none;
-            margin-right: 0.5rem;
-            padding: 0.375rem 0.375rem 0.25rem 0.5rem;
-            border: 2px solid #C9C2FF;
-            color: #C9C2FF;
-            font-size: 0.625rem;
+            padding: 0.75rem var(--pad) 1rem;
+            background: var(--screen);
+        }
+        .runstop-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
             cursor: pointer;
+            font-size: 0.75rem;
+            color: var(--muted);
         }
-        .runstop:has(:checked) {
-            background: #C9C2FF;
-            color: #000;
+        .runstop-key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.3rem 0.65rem;
+            background: var(--rev-bg);
+            color: var(--rev-fg);
+            font-weight: 700;
+            font-size: 0.6875rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
-        .runstop:has(:focus-visible) {
-            outline: 3px solid #FFF;
-            outline-offset: 2px;
+        .runstop-wrap:has(:checked) .runstop-key {
+            background: var(--gold);
+            color: #000000;
+        }
+        .runstop-wrap:has(:focus-visible) {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
         }
 
         @media (prefers-reduced-motion: no-preference) {
             .scroll-track {
                 padding-inline: 0;
-                animation: scroll 140s linear infinite; /* one copy of the text per loop, about 20px a second */
+                animation: scroll 140s linear infinite;
             }
-            .scroll-track::after { content: attr(data-loop) attr(data-loop) attr(data-loop); } /* four copies, moved by one */
-            .cursor { animation: blink 1s steps(1) infinite; }
-            .runstop { display: block; }
+            .scroll-track::after {
+                content: attr(data-loop) attr(data-loop) attr(data-loop);
+            }
+            .cursor {
+                animation: blink 1s steps(1) infinite;
+            }
+            .scroll-controls {
+                display: block;
+            }
             :root:has(#runstop:checked) .scroll-track { animation-play-state: paused; }
             :root:has(#runstop:checked) .cursor { animation: none; }
         }
         @keyframes scroll { to { translate: -25% 0; } }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .foot {
-            margin: 0;
-            padding: 0.75rem var(--pad) 1rem;
-            font-size: 0.875rem;
-            text-align: center;
+        /* 4. Shared Dark Cozy Audio Family Footer */
+        .family-footer {
+            background: #090b0f;
+            border-top: 1px solid #232833;
+            color: #eef2f8;
         }
-        .foot a { color: inherit; }
+        .family-footer :focus-visible {
+            outline: 2px solid #f2c14e;
+            outline-offset: 2px;
+        }
+        .ff-inner {
+            max-width: 1248px;
+            margin: 0 auto;
+            padding: 2.25rem 1.25rem 1.75rem;
+        }
+        .ff-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.75rem 2.5rem;
+        }
+        .ff-brand {
+            margin: 0 0 0.5rem;
+            font-family: var(--ui-sans);
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: #f4f7fb;
+        }
+        .ff-tag {
+            margin: 0;
+            max-width: 30ch;
+            font-family: var(--body);
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: #8e98aa;
+        }
+        .ff-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.75rem;
+        }
+        .ff-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            text-decoration: none;
+            color: #e4e9f2;
+        }
+        .ff-link:hover .ff-link-name { color: #ffffff; }
+        .ff-link:hover .ff-link-url { color: #f2c14e; }
+        .ff-icon {
+            display: block;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        .ff-link-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+        .ff-link-name {
+            font-family: var(--ui-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e4e9f2;
+        }
+        .ff-link-url {
+            font-family: var(--body);
+            font-size: 0.6875rem;
+            color: #7e8899;
+        }
+        .ff-link--home .ff-link-url {
+            color: #f2c14e;
+        }
+        .ff-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1.5rem;
+            margin-top: 1.75rem;
+            padding-top: 1.125rem;
+            border-top: 1px solid #1b202b;
+            font-family: var(--body);
+            font-size: 0.6875rem;
+            color: #7e8899;
+        }
+        .ff-bottom p { margin: 0; }
+        .ff-bottom a {
+            color: #b4bece;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+        .ff-bottom a:hover { color: #ffffff; }
 
-        /* Phone: no brand (the wordmark is right below) and the function keys become a 2 x 2 grid of key-caps */
-        @media (max-width: 39.99rem) {
-            .top { padding-top: 0.875rem; }
-            .brand { display: none; }
-            .top nav { flex: 1; }
+        /* Responsive Breakpoints */
+        @media (max-width: 899px) {
+            .family-tagline { display: none; }
+        }
+
+        @media (max-width: 68rem) {
+            .wordmark { font-size: 3.5rem; } /* 56px = 7 * 8px */
+        }
+
+        @media (max-width: 58rem) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+            .cozy {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 56rem) {
+            .disk-row {
+                grid-template-columns: auto 1fr auto;
+                grid-template-areas: "blk name type" "host host host" "desc desc desc";
+                gap: 0.25rem 0.75rem;
+                padding: 0.875rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 48rem) {
+            .wordmark { font-size: 2.5rem; } /* 40px = 5 * 8px */
+        }
+
+        @media (max-width: 40rem) {
+            .family-inner { padding: 0 10px; gap: 8px; }
+            .family-left { gap: 10px; }
+            .family-label { display: none; }
+            .family-tab { padding: 6px 10px; gap: 6px; }
+
+            .c64-topbar { padding: 0.625rem 0; }
+            .c64-topbar nav { width: 100%; }
             .fkeys {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 0.5rem;
-                font-size: 0.625rem;
+                gap: 0.4rem 0.75rem;
             }
-            .fkey {
+            .fkey { min-height: 2.5rem; }
+
+            .wordmark { font-size: 2rem; } /* 32px = 4 * 8px */
+            .boot { font-size: 0.6875rem; letter-spacing: 0.08em; }
+            .hero-actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .floppy { padding: 16px 16px 16px; }
+            .floppy-title { font-size: 14px; }
+            .floppy-icons img { width: 40px; height: 40px; }
+            .floppy-cmd { font-size: 9px; }
+            .floppy-hub { width: 92px; height: 92px; }
+            .floppy-spindle { width: 40px; height: 40px; }
+            .floppy-slot { width: 26px; height: 38px; margin-bottom: -18px; }
+            .ff-links {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
                 width: 100%;
-                padding: 0 0.375rem;
-                border: 2px solid var(--rule);
+                gap: 0.875rem 0.625rem;
             }
-        }
-
-        @media (max-width: 22.49rem) { /* too narrow for two equal columns: each key is as wide as its label needs */
-            .fkeys { display: flex; }
-            .fkeys li { flex: 1 1 auto; }
-        }
-
-        @media (min-width: 30rem) {
-            .band { font-size: 2.5rem; }
-        }
-
-        @media (min-width: 40rem) {
-            .boot { font-size: 0.75rem; }
-            .file {
-                grid-template-columns: auto auto 1fr auto;
-                grid-template-areas: "blk name type host" "desc desc desc desc";
-                column-gap: 1rem;
-            }
-            .host { justify-self: end; }
-            .mags .name { min-width: 9rem; }
-        }
-
-        @media (min-width: 48rem) {
-            .band { padding: 1.5rem 0.5rem 1rem; font-size: 4rem; }
-            .intro {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
-                grid-template-areas: "def art" "cta art";
-                column-gap: 2rem;
-            }
-            .art { display: block; align-self: start; }
-        }
-
-        @media (min-width: 72rem) {
-            .progs .file { /* one line per program, as LIST prints it */
-                grid-template-columns: 2rem 9.5rem 3rem 11.5rem 1fr;
-                grid-template-areas: "blk name type host desc";
-                margin: 0 -0.5rem;
-                padding: 0.1875rem 0.5rem;
-            }
-            .progs .file + .file { border-top: 0; }
-            .progs .host { justify-self: start; }
-            .band { font-size: 5rem; }
-            .intro {
-                grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 1fr) minmax(0, 15.5rem);
-                grid-template-areas: "def cta art";
-                column-gap: 2.5rem;
-            }
-            .cozy { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three across; each card pins its labels and address to the foot */
-            .cozy .file { grid-template-rows: auto auto 1fr auto auto; }
+            .ff-link-url { font-size: 0.625rem; }
         }
 
         @media (forced-colors: active) {
-            .wordmark {
-                background: none;
-                -webkit-text-fill-color: currentColor;
-            }
-            .key, .disk, .dir h2, .fam, .ask-all { border: 1px solid; }
-            .dir .fam-head { border: 0; }
+            .key, .disk, .runstop-key, .tags li { border: 1px solid; }
         }
     </style>
 </head>
 <body>
 
-<div class="screen">
-    <header class="top">
-        <a class="brand ps" href="/">coze.org</a>
+<div class="family-bar">
+    <div class="family-inner">
+        <div class="family-left">
+            <span class="family-label">Cozy Audio</span>
+            <nav class="family-tabs" aria-label="Cozy Audio family">
+                <a class="family-tab" href="/" aria-current="page">
+                    <svg class="family-tab-icon" viewBox="0 0 20 20" aria-hidden="true">
+                        <rect width="20" height="20" rx="4" fill="#5e4ec2"/>
+                        <rect x="3" y="3" width="14" height="14" rx="1.5" fill="#3a2c85"/>
+                        <rect x="5" y="11" width="4" height="4" fill="#ffffff"/>
+                    </svg>
+                    <span class="family-tab-text">
+                        <span class="family-tab-name">coze.org</span>
+                        <span class="family-tab-sub">home</span>
+                    </span>
+                </a>
+                <a class="family-tab" href="https://studio.tracker.coze.org/">
+                    <img class="family-tab-icon" src="/img/icon-studio.png" alt="" width="20" height="20">
+                    <span class="family-tab-text">
+                        <span class="family-tab-name">Cozy Studio</span>
+                        <span class="family-tab-sub">hosted AI</span>
+                    </span>
+                </a>
+                <a class="family-tab" href="https://tracker.coze.org/">
+                    <img class="family-tab-icon" src="/img/icon-tracker.png" alt="" width="20" height="20">
+                    <span class="family-tab-text">
+                        <span class="family-tab-name">Cozy Tracker</span>
+                        <span class="family-tab-sub">open source</span>
+                    </span>
+                </a>
+                <a class="family-tab" href="https://daw.coze.org/">
+                    <img class="family-tab-icon" src="/img/icon-daw.png" alt="" width="20" height="20">
+                    <span class="family-tab-text">
+                        <span class="family-tab-name">Cozy DAW</span>
+                        <span class="family-tab-sub">Mac app</span>
+                    </span>
+                </a>
+            </nav>
+        </div>
+        <span class="family-tagline">three tools for making music</span>
+    </div>
+</div>
+
+<div class="c64-stage">
+    <header class="c64-topbar">
+        <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 18 18" aria-hidden="true">
+                <rect width="18" height="18" rx="3" fill="#40318D"/>
+                <rect x="4" y="10" width="4" height="4" fill="#FFFFFF"/>
+            </svg>
+            <span>coze.org</span>
+        </a>
         <nav aria-label="Function keys">
-            <ul class="fkeys ps">
+            <ul class="fkeys">
                 <li><a class="fkey" href="#audio"><span class="key" aria-hidden="true">F1</span> Audio</a></li>
                 <li><a class="fkey" href="#directory"><span class="key" aria-hidden="true">F3</span> Directory</a></li>
                 <li><a class="fkey" href="mailto:support@coze.org"><span class="key" aria-hidden="true">F5</span> Contact</a></li>
-                <li><button class="fkey" id="theme" type="button" hidden><span class="key" aria-hidden="true">F7</span> <span aria-hidden="true"><span class="is-light">Light</span>/<span class="is-dark">Dark</span></span></button></li>
+                <li><button class="fkey" id="theme" type="button" hidden><span class="key" aria-hidden="true">F7</span> <span aria-hidden="true"><span class="is-light">Light</span> / <span class="is-dark">Dark</span></span></button></li>
             </ul>
         </nav>
     </header>
 
-    <main>
-        <p class="boot ps">**** coze.org 64 BASIC V2 ****<br><span>Registered 2004.</span> <span>38911 BASIC bytes free.</span></p>
+    <div class="screen">
+        <main>
+            <p class="boot">**** coze.org 64 BASIC V2 ****<br><span>Registered 2004.</span> <span>38911 BASIC bytes free.</span></p>
 
-        <div class="bar bar--red"></div>
-        <h1 class="band ps"><span class="wordmark">coze.org</span></h1>
-        <div class="bar bar--cyan"></div>
+            <section class="hero" aria-labelledby="site-title">
+                <div class="hero-copy">
+                    <p class="hero-ready" aria-hidden="true">READY.</p>
+                    <h1 class="wordmark" id="site-title">coze.org</h1>
 
-        <div class="intro">
-            <div class="def">
-                <p class="term"><dfn class="ps">coze</dfn><span class="phon" lang="en-fonipa">/kəʊz/</span>, verb</p>
-                <ol class="senses">
-                    <li>To converse in a friendly and intimate way.</li>
-                    <li>To be cozy or intimate with.</li>
-                </ol>
-                <p class="see">See also: <a href="https://en.wikipedia.org/wiki/Count_Zero">Count Zero</a> (Gibson, 1986).</p>
+                    <div class="def">
+                        <p class="term"><dfn>coze</dfn> <span class="phon" lang="en-fonipa">/kəʊz/</span>, verb</p>
+                        <ol class="senses">
+                            <li>To converse in a friendly and intimate way.</li>
+                            <li>To be cozy or intimate with.</li>
+                        </ol>
+                        <p class="see">See also: <a href="https://en.wikipedia.org/wiki/Count_Zero">Count Zero</a> (Gibson, 1986).</p>
+                    </div>
+
+                    <hr class="hero-rule">
+
+                    <p class="hero-intro">This is the home of <strong>Cozy Audio</strong>: three tools for making music, one for each way of working. The rest of the disk is below them.</p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn--gold" href="#audio">F1: Cozy Audio</a>
+                        <a class="btn btn--outline" href="#directory">F3: Directory</a>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div class="floppy" role="img" aria-label="5.25-inch 1541 floppy disk labeled COZY AUDIO, Disk 1 Side A, with icons for Cozy Studio, Cozy Tracker, and Cozy DAW, and command LOAD COZY*,8">
+                        <div class="floppy-label">
+                            <div class="floppy-rainbow" aria-hidden="true"></div>
+                            <div class="floppy-label-body">
+                                <p class="floppy-title">COZY AUDIO</p>
+                                <p class="floppy-meta">DISK 1 · SIDE A · 1541</p>
+                                <div class="floppy-row">
+                                    <div class="floppy-icons">
+                                        <img src="/img/icon-studio.png" alt="" width="48" height="48">
+                                        <img src="/img/icon-tracker.png" alt="" width="48" height="48">
+                                        <img src="/img/icon-daw.png" alt="" width="48" height="48">
+                                    </div>
+                                    <span class="floppy-cmd">LOAD"COZY*",8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floppy-mech" aria-hidden="true">
+                            <div class="floppy-hub-wrap">
+                                <div class="floppy-hub">
+                                    <div class="floppy-spindle"></div>
+                                </div>
+                                <div class="floppy-index-hole"></div>
+                            </div>
+                            <div class="floppy-slot"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dir" id="audio" aria-labelledby="family">
+                <div class="sec-rule">
+                    <div class="sec-meta">
+                        <p class="basic" aria-hidden="true">LOAD"COZY*",8<br>Searching for cozy*</p>
+                        <span class="sec-idx" aria-hidden="true">01 / 02</span>
+                    </div>
+                    <h2 class="sec-title" id="family">Cozy Audio: Which one is for you?</h2>
+                    <p class="lede">Three programs, sorted by the job. Pick the question that sounds like yours.</p>
+                </div>
+
+                <!-- The family, by job to be done. Each card is one link (the product name) stretched over the card. -->
+                <ul class="cozy">
+                    <li class="cozy-card cozy-card--studio">
+                        <div class="card-listing">
+                            <span class="blk" aria-hidden="true">56</span>
+                            <h3 class="card-name"><span aria-hidden="true">"</span><a class="host" href="https://studio.tracker.coze.org/">Cozy Studio</a><span aria-hidden="true">"</span></h3>
+                            <span class="type" aria-hidden="true">PRG</span>
+                        </div>
+                        <img class="card-icon" src="/img/icon-studio.png" alt="" width="56" height="56">
+                        <p class="ask">Need game music, zero setup?</p>
+                        <p class="desc">Adaptive and retro game scores composed for you, editable in the browser, cleared to ship.</p>
+                        <ul class="tags">
+                            <li>Browser</li>
+                            <li>Pay per song</li>
+                        </ul>
+                        <p class="addr">studio.tracker.coze.org <span aria-hidden="true">→</span></p>
+                    </li>
+                    <li class="cozy-card cozy-card--tracker">
+                        <div class="card-listing">
+                            <span class="blk" aria-hidden="true">4</span>
+                            <h3 class="card-name"><span aria-hidden="true">"</span><a class="host" href="https://tracker.coze.org/">Cozy Tracker</a><span aria-hidden="true">"</span></h3>
+                            <span class="type" aria-hidden="true">PRG</span>
+                        </div>
+                        <img class="card-icon" src="/img/icon-tracker.png" alt="" width="56" height="56">
+                        <p class="ask">Want your soundtrack as code in Git?</p>
+                        <p class="desc">Compose .it, .mod, .sid and MIDI with your own coding agent, then play it with the adaptive runtimes for the web and Godot.</p>
+                        <ul class="tags">
+                            <li>Web + Godot</li>
+                            <li>Free, open source</li>
+                        </ul>
+                        <p class="addr">tracker.coze.org <span aria-hidden="true">→</span></p>
+                    </li>
+                    <li class="cozy-card cozy-card--daw">
+                        <div class="card-listing">
+                            <span class="blk" aria-hidden="true">120</span>
+                            <h3 class="card-name"><span aria-hidden="true">"</span><a class="host" href="https://daw.coze.org/">Cozy DAW</a><span aria-hidden="true">"</span></h3>
+                            <span class="type" aria-hidden="true">PRG</span>
+                        </div>
+                        <img class="card-icon" src="/img/icon-daw.png" alt="" width="56" height="56">
+                        <p class="ask">Play or produce with your own plugins?</p>
+                        <p class="desc">A Mac DAW your agent (Claude or Codex) can drive, with your AU and VST3 instruments and a Logic Pro handoff.</p>
+                        <ul class="tags">
+                            <li>Mac</li>
+                            <li>$34 one-time</li>
+                        </ul>
+                        <p class="addr">daw.coze.org <span aria-hidden="true">→</span></p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="dir" id="directory" aria-labelledby="hosts">
+                <div class="sec-rule">
+                    <div class="sec-meta">
+                        <p class="basic" aria-hidden="true">LOAD"$",8<br>LIST</p>
+                        <span class="sec-idx" aria-hidden="true">02 / 02</span>
+                    </div>
+                    <h2 class="sec-title" id="hosts">Also on this disk</h2>
+                </div>
+
+                <p class="disk" aria-hidden="true"><span>0</span><span>"COZE.ORG</span><span class="pad"></span><span>"  04 2A</span></p>
+
+                <!-- Every other live subdomain once, by host name. A new one also gets a hasPart entry above. -->
+                <ul class="disk-list">
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">85</span>
+                        <span class="name" aria-hidden="true">"dergi"</span>
+                        <span class="type" aria-hidden="true">MAG</span>
+                        <a class="host" href="https://dergi.coze.org/" hreflang="tr">dergi.coze.org</a>
+                        <span class="desc">Turkish Commodore 64 and Amiga magazines from 1985 on: every issue page by page, every article searchable.</span>
+                    </li>
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">64</span>
+                        <span class="name" aria-hidden="true">"retro"</span>
+                        <span class="type" aria-hidden="true">MAG</span>
+                        <a class="host" href="https://retro.coze.org/" hreflang="tr">retro.coze.org</a>
+                        <span class="desc">RETRO, a monthly Turkish magazine on games, metal, hardware and AI, written by AI in the voice of a 90s print magazine.</span>
+                    </li>
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">38</span>
+                        <span class="name" aria-hidden="true">"zork"</span>
+                        <span class="type" aria-hidden="true">PRG</span>
+                        <a class="host" href="https://zork.coze.org/">zork.coze.org</a>
+                        <span class="desc">The classic text adventures, illustrated and narrated.</span>
+                    </li>
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">12</span>
+                        <span class="name" aria-hidden="true">"adarkroom"</span>
+                        <span class="type" aria-hidden="true">PRG</span>
+                        <a class="host" href="https://adarkroom.coze.org/">adarkroom.coze.org</a>
+                        <span class="desc">A Dark Room, the minimalist fire-stoking epic.</span>
+                    </li>
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">27</span>
+                        <span class="name" aria-hidden="true">"tsl"</span>
+                        <span class="type" aria-hidden="true">PRG</span>
+                        <a class="host" href="https://tsl.coze.org/">tsl.coze.org</a>
+                        <span class="desc">The Slimy Lichmummy, a stern roguelike.</span>
+                    </li>
+                    <li class="disk-row">
+                        <span class="blk" aria-hidden="true">9</span>
+                        <span class="name" aria-hidden="true">"gage"</span>
+                        <span class="type" aria-hidden="true">PRG</span>
+                        <a class="host" href="https://gage.coze.org/">gage.coze.org</a>
+                        <span class="desc">Gage, board games played one reply at a time.</span>
+                    </li>
+                </ul>
+
+                <!-- A 1541 disk holds 664 blocks. Cozy Audio above: 56 + 4 + 120 = 180. This list: 85 + 64 + 38 + 12 + 27 + 9 = 235.
+                     Nine entries, 415 blocks; 664 - 415 = 249 free. -->
+                <p class="free" aria-hidden="true">249 BLOCKS FREE.</p>
+                <p class="ready-line" aria-hidden="true">READY.<br><span class="cursor"></span></p>
+            </section>
+        </main>
+
+        <div class="raster-bar" aria-hidden="true"></div>
+        <div class="scroll">
+            <div class="scroll-view" aria-hidden="true">
+                <p class="scroll-track" data-loop="...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   ">...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   </p>
             </div>
-
-            <div class="cta">
-                <p>This is the home of <b>Cozy Audio</b>: three tools for making music, one for each way of working. The rest of the disk is below them.</p>
-                <a class="btn btn--gold ps" href="#audio">F1: Cozy Audio</a>
-            </div>
-
-            <img class="art" src="/img/desk.webp" width="800" height="537" decoding="async"
-                 alt="Pixel art: a Commodore 64, a 1541 disk drive and a small purple monitor on a desk at dusk, a stack of magazines and a glass of tea beside them, a striped sunset over a city skyline in the window.">
         </div>
-
-        <hr class="break">
-
-        <section class="dir" id="audio" aria-labelledby="family">
-            <p class="basic ps" aria-hidden="true">LOAD"COZY*",8<br>Searching for cozy*</p>
-            <div class="dir-head">
-                <h2 class="fam-head ps" id="family"><span class="fam">Cozy Audio</span><span class="vh">: </span><span class="ask-all">Which one is for you?</span></h2>
-            </div>
-            <p class="lede">Three programs, sorted by the job. Pick the question that sounds like yours.</p>
-
-            <!-- The family, by job to be done. Each card is one link (the product name) stretched over the card. -->
-            <ul class="files cozy">
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">56</span>
-                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://studio.tracker.coze.org/">Cozy Studio</a><span aria-hidden="true">"</span></h3>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <p class="ask">Need game music, zero setup?</p>
-                    <p class="desc">Adaptive and retro game scores composed for you, editable in the browser, cleared to ship.</p>
-                    <ul class="tags ps">
-                        <li>Browser</li>
-                        <li class="price">Pay per song</li>
-                    </ul>
-                    <p class="addr">studio.tracker.coze.org</p>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">4</span>
-                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://tracker.coze.org/">Cozy Tracker</a><span aria-hidden="true">"</span></h3>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <p class="ask">Want your soundtrack as code in Git?</p>
-                    <p class="desc">Compose .it, .mod, .sid and MIDI with your own coding agent, then play it with the adaptive runtimes for the web and Godot.</p>
-                    <ul class="tags ps">
-                        <li>Web + Godot</li>
-                        <li class="price">Free, open source</li>
-                    </ul>
-                    <p class="addr">tracker.coze.org</p>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">120</span>
-                    <h3 class="name ps"><span aria-hidden="true">"</span><a class="host" href="https://daw.coze.org/">Cozy DAW</a><span aria-hidden="true">"</span></h3>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <p class="ask">Play or produce with your own plugins?</p>
-                    <p class="desc">A Mac DAW your agent (Claude or Codex) can drive, with your AU and VST3 instruments and a Logic Pro handoff.</p>
-                    <ul class="tags ps">
-                        <li>Mac</li>
-                        <li class="price">$34 one-time</li>
-                    </ul>
-                    <p class="addr">daw.coze.org</p>
-                </li>
-            </ul>
-        </section>
-
-        <hr class="break">
-
-        <section class="dir" id="directory" aria-labelledby="hosts">
-            <p class="basic ps" aria-hidden="true">LOAD"$",8<br>LIST</p>
-            <div class="dir-head">
-                <p class="disk ps" aria-hidden="true"><span>0 "coze.org</span><span class="pad"></span><span>" 04 2A</span></p>
-                <h2 class="ps" id="hosts">Also on this disk</h2>
-            </div>
-
-            <!-- Every other live subdomain once, by host name. A new one also gets a hasPart entry above. -->
-            <ul class="files mags">
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">85</span>
-                    <span class="name ps" aria-hidden="true">"dergi"</span>
-                    <span class="type ps" aria-hidden="true">MAG</span>
-                    <a class="host" href="https://dergi.coze.org/" hreflang="tr">dergi.coze.org</a>
-                    <span class="desc">Turkish Commodore 64 and Amiga magazines from 1985 on: every issue page by page, every article searchable.</span>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">64</span>
-                    <span class="name ps" aria-hidden="true">"retro"</span>
-                    <span class="type ps" aria-hidden="true">MAG</span>
-                    <a class="host" href="https://retro.coze.org/" hreflang="tr">retro.coze.org</a>
-                    <span class="desc">RETRO, a monthly Turkish magazine on games, metal, hardware and AI, written by AI in the voice of a 90s print magazine.</span>
-                </li>
-            </ul>
-            <ul class="files progs">
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">38</span>
-                    <span class="name ps" aria-hidden="true">"zork"</span>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <a class="host" href="https://zork.coze.org/">zork.coze.org</a>
-                    <span class="desc">The classic text adventures, illustrated and narrated.</span>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">12</span>
-                    <span class="name ps" aria-hidden="true">"adarkroom"</span>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <a class="host" href="https://adarkroom.coze.org/">adarkroom.coze.org</a>
-                    <span class="desc">A Dark Room, the minimalist fire-stoking epic.</span>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">27</span>
-                    <span class="name ps" aria-hidden="true">"tsl"</span>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <a class="host" href="https://tsl.coze.org/">tsl.coze.org</a>
-                    <span class="desc">The Slimy Lichmummy, a stern roguelike.</span>
-                </li>
-                <li class="file">
-                    <span class="blk ps" aria-hidden="true">9</span>
-                    <span class="name ps" aria-hidden="true">"gage"</span>
-                    <span class="type ps" aria-hidden="true">PRG</span>
-                    <a class="host" href="https://gage.coze.org/">gage.coze.org</a>
-                    <span class="desc">Gage, board games played one reply at a time.</span>
-                </li>
-            </ul>
-
-            <!-- A 1541 disk holds 664 blocks. Cozy Audio above: 56 + 4 + 120 = 180. This list: 85 + 64 + 38 + 12 + 27 + 9 = 235.
-                 Nine entries, 415 blocks; 664 - 415 = 249 free. -->
-            <p class="free ps" aria-hidden="true">249 blocks free.</p>
-            <p class="ready ps" aria-hidden="true">Ready.<span class="cursor"></span></p>
-        </section>
-    </main>
-
-    <div class="scroll ps">
-        <div class="scroll-view" aria-hidden="true">
-            <p class="scroll-track" data-loop="...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   ">...coze.org... home of cozy audio... cozy studio: game music composed for you... cozy tracker: your soundtrack as code... cozy daw: a mac daw your agent can drive... also on this disk: two magazines and four games... registered 2004...   </p>
+        <div class="scroll-controls">
+            <label class="runstop-wrap"><input class="vh" id="runstop" type="checkbox"><span class="runstop-key" aria-hidden="true">RUN/STOP</span><span class="runstop-label">Pause the animation</span></label>
         </div>
-        <label class="runstop"><input class="vh" id="runstop" type="checkbox"><span aria-hidden="true">Run/Stop</span><span class="vh">Pause the animation</span></label>
     </div>
-
-    <footer>
-        <p class="foot">Made and kept by <a href="https://arda.tr/" rel="author">Arda Karaduman</a>. (c) 2026.</p>
-    </footer>
 </div>
 
-    <script>
-        // F7: two states. Following the system (nothing stored), or pinned to the scheme the system isn't showing.
-        (function () {
-            var KEY = 'coze-theme';
-            var meta = document.querySelector('meta[name="color-scheme"]');
-            var btn = document.getElementById('theme');
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            function system() { return mq.matches ? 'dark' : 'light'; }
-            function shown() { return meta.content === 'light' || meta.content === 'dark' ? meta.content : system(); }
-            function paint() {
-                btn.setAttribute('aria-label', 'Theme: ' + shown() + '. Switch to ' + (shown() === 'dark' ? 'light' : 'dark'));
-            }
-            function apply(pinned) {
-                meta.content = pinned === 'light' || pinned === 'dark' ? pinned : 'light dark';
-                paint();
-            }
-            btn.hidden = false; // hidden in the markup: without JavaScript it would do nothing
-            btn.addEventListener('click', function () {
-                var target = shown() === 'dark' ? 'light' : 'dark';
-                var pin = target !== system(); // back to what the system shows means "undo": follow it again
-                apply(pin ? target : null);
-                try {
-                    if (pin) localStorage.setItem(KEY, target);
-                    else localStorage.removeItem(KEY);
-                } catch (e) { /* storage blocked: the choice lasts until reload */ }
-            });
-            mq.addEventListener('change', paint);
-            window.addEventListener('storage', function (e) { // another tab changed it
-                if (e.key === KEY || e.key === null) apply(e.newValue);
-            });
-            paint();
-        })();
-    </script>
+<footer class="family-footer">
+    <div class="ff-inner">
+        <div class="ff-top">
+            <div>
+                <p class="ff-brand">Cozy Audio</p>
+                <p class="ff-tag">Three tools for making music, one for each way of working.</p>
+            </div>
+            <nav class="ff-links" aria-label="Cozy Audio family footer">
+                <a class="ff-link ff-link--home" href="/">
+                    <svg class="ff-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect width="24" height="24" rx="5" fill="#5e4ec2"/>
+                        <rect x="4" y="4" width="16" height="16" rx="2" fill="#3a2c85"/>
+                        <rect x="6" y="13" width="5" height="5" fill="#ffffff"/>
+                    </svg>
+                    <span class="ff-link-text">
+                        <span class="ff-link-name">coze.org</span>
+                        <span class="ff-link-url">coze.org</span>
+                    </span>
+                </a>
+                <a class="ff-link" href="https://studio.tracker.coze.org/">
+                    <img class="ff-icon" src="/img/icon-studio.png" alt="" width="24" height="24">
+                    <span class="ff-link-text">
+                        <span class="ff-link-name">Cozy Studio</span>
+                        <span class="ff-link-url">studio.tracker.coze.org</span>
+                    </span>
+                </a>
+                <a class="ff-link" href="https://tracker.coze.org/">
+                    <img class="ff-icon" src="/img/icon-tracker.png" alt="" width="24" height="24">
+                    <span class="ff-link-text">
+                        <span class="ff-link-name">Cozy Tracker</span>
+                        <span class="ff-link-url">tracker.coze.org</span>
+                    </span>
+                </a>
+                <a class="ff-link" href="https://daw.coze.org/">
+                    <img class="ff-icon" src="/img/icon-daw.png" alt="" width="24" height="24">
+                    <span class="ff-link-text">
+                        <span class="ff-link-name">Cozy DAW</span>
+                        <span class="ff-link-url">daw.coze.org</span>
+                    </span>
+                </a>
+            </nav>
+        </div>
+        <div class="ff-bottom">
+            <p>coze.org, registered 2004. Contact: <a href="mailto:support@coze.org">support@coze.org</a></p>
+            <p>Made and kept by <a href="https://arda.tr/" rel="author">Arda Karaduman</a>. (c) 2026.</p>
+        </div>
+    </div>
+</footer>
 
-    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "30446e57d04b456b8e301eda079cef58"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+    // F7: two states. Following the system (nothing stored), or pinned to the scheme the system isn't showing.
+    (function () {
+        var KEY = 'coze-theme';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var btn = document.getElementById('theme');
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        function system() { return mq.matches ? 'dark' : 'light'; }
+        function shown() { return meta.content === 'light' || meta.content === 'dark' ? meta.content : system(); }
+        function paint() {
+            btn.setAttribute('aria-label', 'Theme: ' + shown() + '. Switch to ' + (shown() === 'dark' ? 'light' : 'dark'));
+        }
+        function apply(pinned) {
+            meta.content = pinned === 'light' || pinned === 'dark' ? pinned : 'light dark';
+            paint();
+        }
+        btn.hidden = false; // hidden in the markup: without JavaScript it would do nothing
+        btn.addEventListener('click', function () {
+            var target = shown() === 'dark' ? 'light' : 'dark';
+            var pin = target !== system(); // back to what the system shows means "undo": follow it again
+            apply(pin ? target : null);
+            try {
+                if (pin) localStorage.setItem(KEY, target);
+                else localStorage.removeItem(KEY);
+            } catch (e) { /* storage blocked: the choice lasts until reload */ }
+        });
+        mq.addEventListener('change', paint);
+        window.addEventListener('storage', function (e) { // another tab changed it
+            if (e.key === KEY || e.key === null) apply(e.newValue);
+        });
+        paint();
+    })();
+</script>
+
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "30446e57d04b456b8e301eda079cef58"}'></script><!-- End Cloudflare Web Analytics -->
 
 </body>
 </html>
